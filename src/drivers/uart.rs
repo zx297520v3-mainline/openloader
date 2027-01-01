@@ -17,6 +17,7 @@ const UART_ICR: usize = UART1_BASE + 0x4c;
 
 const FLAG_ENABLE: usize = bit(0);
 const FLAG_TX_ENABLE: usize = bit(8);
+const FLAG_RX_ENABLE: usize = bit(9);
 
 const FLAG_BREAK: usize = bit(0);
 const FLAG_PARITY: usize = bit(1);
@@ -78,7 +79,7 @@ impl StatelessDriver for Serial {
 
             // Stop
             writel(UART_ICR, 0xffff);
-            writel(UART_CR, !(FLAG_ENABLE | FLAG_TX_ENABLE));
+            writel(UART_CR, !(FLAG_ENABLE | FLAG_TX_ENABLE | FLAG_RX_ENABLE));
 
             // Set baud
             Self::setbrg();
@@ -92,7 +93,7 @@ impl StatelessDriver for Serial {
             // Disable interrupts
             writel(UART_IMSC, 0);
 
-            writel(UART_CR, FLAG_ENABLE | FLAG_TX_ENABLE);
+            writel(UART_CR, FLAG_ENABLE | FLAG_TX_ENABLE | FLAG_RX_ENABLE);
 
             Self
         }
